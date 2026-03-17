@@ -5,12 +5,12 @@ namespace BSerializer.Internal.Primitive;
 
 internal sealed class FloatSerializer() : TypeSerializerBase<float>((uint)PrimitiveTypeTag.Float)
 {
-    public override float ReadValue(BinaryReader reader)
+    public override float ReadTypedValue(BinaryReader reader)
     {
         return reader.ReadSingle();
     }
 
-    public override void WriteValue(BinaryWriter writer, float value)
+    public override void WriteTypedValue(BinaryWriter writer, float value)
     {
         writer.Write(value);
     }

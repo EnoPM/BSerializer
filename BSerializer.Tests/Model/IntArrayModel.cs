@@ -2,5 +2,5 @@
 
 public class IntArrayModel
 {
-    
+    public int[]? Numbers { get; set; }
 }

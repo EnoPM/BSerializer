@@ -5,12 +5,12 @@ namespace BSerializer.Internal.Primitive;
 
 internal sealed class UInt16Serializer() : TypeSerializerBase<ushort>((uint)PrimitiveTypeTag.UInt16)
 {
-    public override ushort ReadValue(BinaryReader reader)
+    public override ushort ReadTypedValue(BinaryReader reader)
     {
         return reader.ReadUInt16();
     }
 
-    public override void WriteValue(BinaryWriter writer, ushort value)
+    public override void WriteTypedValue(BinaryWriter writer, ushort value)
     {
         writer.Write(value);
     }

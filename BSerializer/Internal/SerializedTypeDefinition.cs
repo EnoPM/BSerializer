@@ -1,7 +1,10 @@
-﻿namespace BSerializer.Internal;
+﻿using System.Collections.Generic;
 
-internal sealed class SerializedDefinition
+namespace BSerializer.Internal;
+
+internal sealed class SerializedTypeDefinition(uint id, string name)
 {
-    public uint Id { get; }
-    public string Name { get; }
+    public uint Id { get; } = id;
+    public string Name { get; } = name;
+    public List<SerializedPropertyDefinition> Properties { get; } = [];
 }

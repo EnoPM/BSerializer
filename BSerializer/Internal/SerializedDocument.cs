@@ -1,6 +1,9 @@
-﻿namespace BSerializer.Internal;
+﻿using System.Collections.Generic;
 
-public class SerializedDocument
+namespace BSerializer.Internal;
+
+internal sealed class SerializedDocument
 {
-    
+    public List<SerializedTypeDefinition> Definitions { get; } = [];
+    public byte[] Data = [];
 }

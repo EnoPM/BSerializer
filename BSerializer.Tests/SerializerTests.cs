@@ -1,5 +1,4 @@
-using System.Collections.Generic;
-using Xunit;
+using BSerializer.Tests.Model;
 
 namespace BSerializer.Tests;
 
@@ -50,7 +49,7 @@ public class SerializerTests
     {
         var original = new ByteArrayModel
         {
-            Data = new byte[] { 1, 2, 3, 255, 0 }
+            Data = [1, 2, 3, 255, 0]
         };
 
         var bytes = Serializer.Serialize(original);
@@ -100,7 +99,7 @@ public class SerializerTests
     {
         var original = new StringArrayModel
         {
-            Items = new[] { "A", "B", "C" }
+            Items = ["A", "B", "C"]
         };
 
         var bytes = Serializer.Serialize(original);
@@ -114,7 +113,7 @@ public class SerializerTests
     {
         var original = new IntArrayModel
         {
-            Numbers = new[] { 1, 2, 3, 4, 5 }
+            Numbers = [1, 2, 3, 4, 5]
         };
 
         var bytes = Serializer.Serialize(original);
@@ -128,7 +127,7 @@ public class SerializerTests
     {
         var original = new ListModel
         {
-            Names = new List<string> { "Alice", "Bob", "Charlie" }
+            Names = ["Alice", "Bob", "Charlie"]
         };
 
         var bytes = Serializer.Serialize(original);
@@ -153,6 +152,7 @@ public class SerializerTests
         var bytes = Serializer.Serialize(original);
         var result = Serializer.Deserialize<DictionaryModel>(bytes);
 
+        Assert.NotNull(result.Map);
         Assert.Equal(original.Map.Count, result.Map.Count);
         foreach (var kvp in original.Map)
         {
@@ -165,17 +165,18 @@ public class SerializerTests
     {
         var original = new ListOfObjectsModel
         {
-            Children = new List<ChildModel>
-            {
-                new() { Value = 10 },
-                new() { Value = 20 },
-                new() { Value = 30 }
-            }
+            Children =
+            [
+                new ChildModel { Value = 10 },
+                new ChildModel { Value = 20 },
+                new ChildModel { Value = 30 }
+            ]
         };
 
         var bytes = Serializer.Serialize(original);
         var result = Serializer.Deserialize<ListOfObjectsModel>(bytes);
 
+        Assert.NotNull(result.Children);
         Assert.Equal(3, result.Children.Count);
         Assert.Equal(10, result.Children[0].Value);
         Assert.Equal(20, result.Children[1].Value);
@@ -187,16 +188,21 @@ public class SerializerTests
     {
         var original = new CollectionsModel
         {
-            Array = new int[0],
-            List = new List<string>(),
+            Array = [],
+            List = [],
             Dict = new Dictionary<string, int>()
         };
 
         var bytes = Serializer.Serialize(original);
         var result = Serializer.Deserialize<CollectionsModel>(bytes);
 
+        Assert.NotNull(result.Array);
         Assert.Empty(result.Array);
+        
+        Assert.NotNull(result.List);
         Assert.Empty(result.List);
+        
+        Assert.NotNull(result.Dict);
         Assert.Empty(result.Dict);
     }
 
@@ -217,68 +223,18 @@ public class SerializerTests
     }
 }
 
-public class PrimitiveModel
-{
-    public bool BoolValue { get; set; }
-    public byte ByteValue { get; set; }
-    public sbyte SByteValue { get; set; }
-    public short ShortValue { get; set; }
-    public ushort UShortValue { get; set; }
-    public int IntValue { get; set; }
-    public uint UIntValue { get; set; }
-    public long LongValue { get; set; }
-    public ulong ULongValue { get; set; }
-    public float FloatValue { get; set; }
-    public double DoubleValue { get; set; }
-    public decimal DecimalValue { get; set; }
-    public char CharValue { get; set; }
-    public string? StringValue { get; set; }
-}
 
-public class ByteArrayModel
-{
-    public byte[]? Data { get; set; }
-}
 
-public class ParentModel
-{
-    public string? Name { get; set; }
-    public ChildModel? Child { get; set; }
-}
 
-public class ChildModel
-{
-    public int Value { get; set; }
-}
 
-public class StringArrayModel
-{
-    public string[]? Items { get; set; }
-}
 
-public class IntArrayModel
-{
-    public int[]? Numbers { get; set; }
-}
 
-public class ListModel
-{
-    public List<string>? Names { get; set; }
-}
 
-public class DictionaryModel
-{
-    public Dictionary<string, int>? Map { get; set; }
-}
 
-public class ListOfObjectsModel
-{
-    public List<ChildModel>? Children { get; set; }
-}
 
-public class CollectionsModel
-{
-    public int[]? Array { get; set; }
-    public List<string>? List { get; set; }
-    public Dictionary<string, int>? Dict { get; set; }
-}
+
+
+
+
+
+

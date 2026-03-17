@@ -2,5 +2,5 @@
 
 public class ListOfObjectsModel
 {
-    
+    public List<ChildModel>? Children { get; set; }
 }

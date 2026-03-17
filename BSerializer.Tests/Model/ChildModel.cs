@@ -2,5 +2,5 @@
 
 public class ChildModel
 {
-    
+    public int Value { get; set; }
 }
